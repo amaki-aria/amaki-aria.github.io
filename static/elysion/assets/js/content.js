@@ -160,24 +160,31 @@
     });
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 
-    const filterButtons = [...document.querySelectorAll('[data-region-filter]')];
-    const places = [...document.querySelectorAll('[data-region]')];
-    for (const button of filterButtons) {
-        button.addEventListener('click', () => {
-            const filter = button.dataset.regionFilter;
-            for (const other of filterButtons) {
-                const selected = other === button;
-                other.classList.toggle('is-active', selected);
-                other.setAttribute('aria-pressed', String(selected));
-            }
-            let count = 0;
-            for (const place of places) {
-                place.hidden = filter !== 'all' && place.dataset.region !== filter;
-                if (!place.hidden) count++;
-            }
-            document.getElementById('regionStatus').textContent = '共 ' + count + ' 处区域与设施';
-        });
+    function bindFilterGroup(buttonSelector, itemSelector, attrKey, statusId, unitLabel) {
+        const buttons = [...document.querySelectorAll(buttonSelector)];
+        const items = [...document.querySelectorAll(itemSelector)];
+        const statusEl = document.getElementById(statusId);
+        if (!buttons.length || !items.length || !statusEl) return;
+        for (const button of buttons) {
+            button.addEventListener('click', () => {
+                const filter = button.dataset[attrKey + 'Filter'];
+                for (const other of buttons) {
+                    const selected = other === button;
+                    other.classList.toggle('is-active', selected);
+                    other.setAttribute('aria-pressed', String(selected));
+                }
+                let count = 0;
+                for (const item of items) {
+                    item.hidden = filter !== 'all' && item.dataset[attrKey] !== filter;
+                    if (!item.hidden) count++;
+                }
+                statusEl.textContent = '共 ' + count + ' ' + unitLabel;
+            });
+        }
     }
+
+    bindFilterGroup('[data-region-filter]', '[data-region]', 'region', 'regionStatus', '处区域与设施');
+    bindFilterGroup('[data-gallery-filter]', '[data-gallery]', 'gallery', 'galleryStatus', '幅场景图');
 
     function createParticles() {
         const container = document.getElementById('particleContainer');

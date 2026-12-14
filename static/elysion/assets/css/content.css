@@ -148,15 +148,15 @@ body.drawer-open { overflow: hidden; }
 .academy-fields { display: flex; gap: 18px; margin-top: 13px; font-size: 12px; line-height: 2; }
 .academy-fields > span { flex-shrink: 0; color: #b19cbe; }
 .academy-fields p { color: #92819e; }
-.transport-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 30px 0; background: #f1ecf6; padding: 22px 12px; border-radius: 12px; text-align: center; }
+.transport-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 0; margin: 30px 0; background: #f1ecf6; padding: 22px 12px; border-radius: 12px; text-align: center; }
 .transport-summary strong { display: block; font-size: 21px; font-weight: 500; color: #89669f; }
 .transport-summary span { display: block; margin-top: 6px; font-size: 10px; color: #aa92ba; }
 .route-list { margin: 32px 0; }
-.train-route { --line: #8b9e7c; display: flex; gap: 20px; border-bottom: 1px solid var(--guide-line); padding: 24px 0; }
+.train-route { --line: #7c4dcc; display: flex; gap: 20px; border-bottom: 1px solid var(--guide-line); padding: 24px 0; }
 .train-route:first-child { padding-top: 0; }
-.route-2 { --line: #719eae; }
-.route-3 { --line: #b18bba; }
-.route-4 { --line: #c0a16a; }
+.route-2 { --line: #1f9d63; }
+.route-3 { --line: #d98a16; }
+.route-4 { --line: #2e6ee6; }
 .line-badge { display: grid; place-items: center; flex-shrink: 0; width: 37px; height: 37px; font-size: 16px; border-radius: 10px; color: white; background: var(--line); }
 .train-route h2 { font-size: 17px; color: #6a5679; font-weight: 500; }
 .train-route p { margin-top: 9px; font-size: 12px; color: #9985a6; line-height: 2; }
@@ -231,6 +231,21 @@ body.drawer-open { overflow: hidden; }
     .ai-tier-body { padding: 0 4px 22px; }
     .ai-tier-body dl { padding: 15px 17px; }
 }
+.gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px; }
+.gallery-card { border: 1px solid var(--guide-line); border-radius: 12px; background: white; overflow: hidden; display: flex; flex-direction: column; }
+.gallery-link { display: block; position: relative; overflow: hidden; background: #e9e4ef; }
+.gallery-link img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s ease; }
+.gallery-link:hover img { transform: scale(1.025); }
+.gallery-link:focus-visible { outline-offset: -4px; }
+.gallery-body { padding: 18px 22px 22px; flex: 1; }
+.gallery-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.gallery-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; background: var(--guide-purple-light); color: var(--guide-purple); font-size: 10px; font-weight: 500; letter-spacing: .5px; }
+.gallery-zoom { font-size: 10px; color: #9c8ca8; }
+.gallery-body h2 { font-size: 16px; font-weight: 600; color: #624c74; margin-bottom: 7px; }
+.gallery-body p { font-size: 13px; color: #76697f; line-height: 1.9; }
+.scene-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 24px 0; }
+.scene-pair .guide-photo { margin: 0; }
+.scene-pair .guide-photo img { aspect-ratio: 16 / 9; }
 .noscript-note { position: fixed; left: 20px; right: 20px; bottom: 20px; z-index: 2000; padding: 16px; background: white; border-radius: 10px; color: #6e4b83; text-align: center; }
 @media (min-width: 1500px) {
     :root { --sidebar-width: 280px; }
@@ -286,7 +301,7 @@ body.drawer-open { overflow: hidden; }
     .stat-grid strong { font-size: 23px; }
     .reading-block h2, .block-heading h2 { font-size: 19px; }
     .reading-block p { font-size: 13px; }
-    .card-grid, .explore-grid, .places-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .card-grid, .explore-grid, .places-grid, .gallery-grid, .scene-pair { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .info-card { padding: 22px; }
     .guide-note { padding: 20px; }
     .filter-row { gap: 7px; }
@@ -301,7 +316,7 @@ body.drawer-open { overflow: hidden; }
     .academy-detail h2 { font-size: 19px; }
     .academy-fields { display: block; margin-top: 15px; }
     .academy-fields > span { display: block; font-size: 10px; margin-bottom: 4px; }
-    .transport-summary { padding: 18px 5px; }
+    .transport-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; padding: 18px 10px; }
     .transport-summary strong { font-size: 17px; }
     .transport-summary span { font-size: 9px; }
     .train-route { gap: 13px; }
